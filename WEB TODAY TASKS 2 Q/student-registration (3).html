@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Registrar's Ledger — Student Registration</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Cormorant+SC:wght@600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1b2a4a;
+    --ink-2:#0f1a30;
+    --parchment:#f4ecd8;
+    --parchment-2:#ece0c4;
+    --gold:#b08d57;
+    --gold-light:#d8bd85;
+    --burgundy:#7a2e2e;
+    --burgundy-light:#9a4444;
+    --line:#c9b98f;
+    --shadow: 0 20px 50px rgba(15,26,48,0.35);
+  }
+
+  *{box-sizing:border-box;}
+
+  body{
+    margin:0;
+    min-height:100vh;
+    background:
+      radial-gradient(circle at 15% 10%, rgba(176,141,87,0.08), transparent 40%),
+      radial-gradient(circle at 85% 90%, rgba(176,141,87,0.08), transparent 40%),
+      var(--ink);
+    font-family:'EB Garamond', serif;
+    color:var(--ink);
+    padding:56px 20px 80px;
+    position:relative;
+  }
+
+  /* subtle engraved texture lines */
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    background-image: repeating-linear-gradient(0deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 1px, transparent 1px, transparent 3px);
+    pointer-events:none;
+  }
+
+  .masthead{
+    text-align:center;
+    color:var(--parchment);
+    max-width:760px;
+    margin:0 auto 44px;
+  }
+
+  .masthead .eyebrow{
+    font-family:'Cormorant SC', serif;
+    letter-spacing:0.42em;
+    font-size:13px;
+    color:var(--gold-light);
+    text-transform:uppercase;
+    margin-bottom:14px;
+  }
+
+  .masthead h1{
+    font-family:'Playfair Display', serif;
+    font-weight:900;
+    font-size:clamp(30px,5vw,46px);
+    margin:0 0 12px;
+    letter-spacing:0.01em;
+  }
+
+  .masthead .rule{
+    width:120px;
+    height:2px;
+    margin:18px auto;
+    background:linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .masthead p{
+    font-style:italic;
+    color:#d8cdb0;
+    font-size:17px;
+    line-height:1.6;
+    margin:0;
+  }
+
+  .stage{
+    max-width:1040px;
+    margin:0 auto;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:34px;
+    align-items:start;
+  }
+
+  @media (max-width:880px){
+    .stage{grid-template-columns:1fr;}
+  }
+
+  .panel{
+    background:linear-gradient(180deg, var(--parchment), var(--parchment-2));
+    border:1px solid var(--line);
+    border-radius:4px;
+    box-shadow:var(--shadow);
+    position:relative;
+    overflow:hidden;
+  }
+
+  .panel::before{
+    content:"";
+    position:absolute; inset:10px;
+    border:1px solid rgba(176,141,87,0.55);
+    pointer-events:none;
+  }
+
+  .panel::after{
+    content:"";
+    position:absolute; inset:14px;
+    border:1px solid rgba(176,141,87,0.28);
+    pointer-events:none;
+  }
+
+  .panel-inner{
+    position:relative;
+    padding:38px 34px 34px;
+  }
+
+  .panel-title{
+    font-family:'Cormorant SC', serif;
+    letter-spacing:0.28em;
+    text-transform:uppercase;
+    font-size:14px;
+    color:var(--burgundy);
+    margin:0 0 4px;
+  }
+
+  .panel-title small{
+    display:block;
+    font-family:'Playfair Display', serif;
+    letter-spacing:0;
+    text-transform:none;
+    font-size:24px;
+    color:var(--ink);
+    margin-top:6px;
+    font-weight:700;
+  }
+
+  .divider{
+    height:1px;
+    margin:18px 0 26px;
+    background:linear-gradient(90deg, var(--gold), transparent 70%);
+  }
+
+  /* form */
+  .field{
+    margin-bottom:20px;
+  }
+
+  .field label{
+    display:block;
+    font-family:'Cormorant SC', serif;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    font-size:12.5px;
+    color:var(--burgundy);
+    margin-bottom:7px;
+  }
+
+  .field input,
+  .field select{
+    width:100%;
+    padding:11px 12px;
+    font-family:'EB Garamond', serif;
+    font-size:17px;
+    color:var(--ink);
+    background:rgba(255,255,255,0.55);
+    border:none;
+    border-bottom:1px solid var(--line);
+    outline:none;
+    transition:border-color .25s ease, background .25s ease;
+  }
+
+  .field input::placeholder{
+    color:#9a8f6f;
+    font-style:italic;
+  }
+
+  .field input:focus,
+  .field select:focus{
+    border-bottom:1px solid var(--burgundy);
+    background:rgba(255,255,255,0.85);
+  }
+
+  .field.error input,
+  .field.error select{
+    border-bottom:1px solid var(--burgundy-light);
+    background:rgba(154,68,68,0.08);
+  }
+
+  .field .hint{
+    display:block;
+    min-height:16px;
+    font-size:13px;
+    color:var(--burgundy-light);
+    font-style:italic;
+    margin-top:5px;
+  }
+
+  .actions{
+    display:flex;
+    gap:14px;
+    margin-top:28px;
+    flex-wrap:wrap;
+  }
+
+  button{
+    font-family:'Cormorant SC', serif;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    font-size:13.5px;
+    padding:13px 26px;
+    border:1px solid var(--ink);
+    background:transparent;
+    color:var(--ink);
+    cursor:pointer;
+    border-radius:2px;
+    transition:all .25s ease;
+    position:relative;
+  }
+
+  .btn-primary{
+    background:var(--ink);
+    color:var(--parchment);
+    border-color:var(--ink);
+  }
+  .btn-primary:hover{
+    background:var(--burgundy);
+    border-color:var(--burgundy);
+  }
+
+  .btn-ghost:hover{
+    background:var(--ink);
+    color:var(--parchment);
+  }
+
+  .btn-remove{
+    border-color:var(--burgundy);
+    color:var(--burgundy);
+  }
+  .btn-remove:hover{
+    background:var(--burgundy);
+    color:var(--parchment);
+  }
+
+  button:disabled{
+    opacity:0.4;
+    cursor:not-allowed;
+  }
+  button:disabled:hover{
+    background:transparent;
+    color:var(--ink);
+  }
+  .btn-remove:disabled:hover{
+    color:var(--burgundy);
+  }
+
+  /* profile / preview panel */
+  #previewPanel .panel-inner{
+    min-height:100%;
+  }
+
+  .empty-state{
+    text-align:center;
+    padding:50px 10px 30px;
+    color:#8b7f5f;
+  }
+
+  .empty-state .mark{
+    font-family:'Playfair Display', serif;
+    font-size:44px;
+    color:var(--gold);
+    margin-bottom:10px;
+    display:block;
+  }
+
+  .empty-state p{
+    font-style:italic;
+    font-size:15.5px;
+    max-width:280px;
+    margin:0 auto;
+    line-height:1.6;
+  }
+
+  .profile-card{
+    animation: unfurl .55s cubic-bezier(.2,.8,.3,1);
+    position:relative;
+  }
+
+  @keyframes unfurl{
+    from{opacity:0; transform:translateY(14px) scale(.98);}
+    to{opacity:1; transform:translateY(0) scale(1);}
+  }
+
+  .profile-head{
+    display:flex;
+    align-items:center;
+    gap:18px;
+    margin-bottom:22px;
+  }
+
+  .profile-initial{
+    width:62px;height:62px;
+    border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, var(--gold-light), var(--gold) 70%);
+    color:var(--ink-2);
+    font-family:'Playfair Display', serif;
+    font-weight:900;
+    font-size:26px;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 4px 10px rgba(0,0,0,0.2), inset 0 0 0 3px rgba(255,255,255,0.35);
+    flex-shrink:0;
+  }
+
+  .profile-name{
+    font-family:'Playfair Display', serif;
+    font-weight:700;
+    font-size:24px;
+    color:var(--ink);
+    margin:0 0 4px;
+  }
+
+  .profile-reg{
+    font-family:'Cormorant SC', serif;
+    letter-spacing:0.12em;
+    color:var(--burgundy);
+    font-size:14px;
+  }
+
+  .profile-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:16px 20px;
+    margin:22px 0 8px;
+  }
+
+  .profile-item{
+    border-left:2px solid var(--gold);
+    padding-left:12px;
+  }
+
+  .profile-item .k{
+    font-family:'Cormorant SC', serif;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    font-size:11.5px;
+    color:#8b7f5f;
+    display:block;
+    margin-bottom:3px;
+  }
+
+  .profile-item .v{
+    font-size:17px;
+    color:var(--ink);
+  }
+
+  .seal{
+    position:absolute;
+    top:-6px; right:-6px;
+    width:86px;height:86px;
+    border-radius:50%;
+    border:2.5px solid var(--burgundy);
+    color:var(--burgundy);
+    display:flex;align-items:center;justify-content:center;
+    text-align:center;
+    font-family:'Cormorant SC', serif;
+    font-size:11px;
+    letter-spacing:0.08em;
+    line-height:1.3;
+    transform:rotate(12deg) scale(0);
+    opacity:0;
+    background:rgba(122,46,46,0.05);
+    animation: stamp .5s .35s cubic-bezier(.3,1.6,.5,1) forwards;
+  }
+
+  @keyframes stamp{
+    0%{transform:rotate(12deg) scale(1.6); opacity:0;}
+    60%{transform:rotate(12deg) scale(0.9); opacity:1;}
+    100%{transform:rotate(12deg) scale(1); opacity:1;}
+  }
+
+  .seal::before{
+    content:"";
+    position:absolute; inset:6px;
+    border:1px dashed var(--burgundy);
+    border-radius:50%;
+  }
+
+  .timestamp{
+    margin-top:22px;
+    padding-top:14px;
+    border-top:1px dashed var(--line);
+    font-size:13px;
+    font-style:italic;
+    color:#8b7f5f;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+
+  .status-pill{
+    font-family:'Cormorant SC', serif;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    font-size:11px;
+    color:#4a7a4f;
+    background:rgba(74,122,79,0.12);
+    border:1px solid rgba(74,122,79,0.4);
+    padding:3px 10px;
+    border-radius:20px;
+  }
+
+  footer{
+    text-align:center;
+    color:#8a7fb0aa;
+    color:#c9bd9c;
+    font-size:12.5px;
+    letter-spacing:0.08em;
+    margin-top:50px;
+    font-family:'Cormorant SC', serif;
+    text-transform:uppercase;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .profile-card, .seal{animation:none !important;}
+  }
+</style>
+</head>
+<body>
+
+  <div class="masthead">
+    <div class="eyebrow">Office of the Registrar</div>
+    <h1>Student Enrolment Ledger</h1>
+    <div class="rule"></div>
+    <p>Enter a candidate's particulars below to preview their record before it is entered into the register.</p>
+  </div>
+
+  <div class="stage">
+
+    <!-- FORM PANEL -->
+    <section class="panel" id="formPanel">
+      <div class="panel-inner">
+        <p class="panel-title">Entry No. <span id="entryNumber">001</span><small>Candidate Particulars</small></p>
+        <div class="divider"></div>
+
+        <form id="regForm" novalidate>
+          <div class="field" id="field-name">
+            <label for="studentName">Full Name</label>
+            <input type="text" id="studentName" placeholder="e.g. Elenora V. Ashworth" autocomplete="off">
+            <span class="hint" id="hint-name"></span>
+          </div>
+
+          <div class="field" id="field-reg">
+            <label for="regNumber">Register Number</label>
+            <input type="text" id="regNumber" placeholder="e.g. REG-2026-0417" autocomplete="off">
+            <span class="hint" id="hint-reg"></span>
+          </div>
+
+          <div class="field" id="field-dept">
+            <label for="department">Department</label>
+            <select id="department">
+              <option value="" disabled selected>Choose department...</option>
+              <option value="Computer Science and Engineering">Computer Science and Engineering</option>
+              <option value="Electronics and Communication">Electronics and Communication</option>
+              <option value="Mechanical Engineering">Mechanical Engineering</option>
+              <option value="Civil Engineering">Civil Engineering</option>
+              <option value="Commerce">Commerce</option>
+              <option value="Literature and Languages">Literature and Languages</option>
+              <option value="Mathematics and Statistics">Mathematics and Statistics</option>
+            </select>
+            <span class="hint" id="hint-dept"></span>
+          </div>
+
+          <div class="field" id="field-year">
+            <label for="yearOfStudy">Year of Study</label>
+            <select id="yearOfStudy">
+              <option value="" disabled selected>Choose year...</option>
+              <option value="First Year">First Year</option>
+              <option value="Second Year">Second Year</option>
+              <option value="Third Year">Third Year</option>
+              <option value="Fourth Year">Fourth Year</option>
+            </select>
+            <span class="hint" id="hint-year"></span>
+          </div>
+
+          <div class="actions">
+            <button type="submit" class="btn-primary" id="displayBtn">Display Profile</button>
+            <button type="button" class="btn-ghost" id="clearFormBtn">Clear Form</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- PREVIEW PANEL -->
+    <section class="panel" id="previewPanel">
+      <div class="panel-inner">
+        <p class="panel-title">Preview<small>Registered Profile</small></p>
+        <div class="divider"></div>
+
+        <div id="previewContent">
+          <div class="empty-state" id="emptyState">
+            <span class="mark">✒</span>
+            <p>No profile has been drawn up yet. Fill in the particulars and click <strong>Display Profile</strong> to preview the entry here.</p>
+          </div>
+        </div>
+
+        <div class="actions" id="removeWrap" style="display:none;">
+          <button type="button" class="btn-remove" id="removeBtn">Remove Profile</button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <footer>Est. Registration Preview System · For Demonstration Purposes</footer>
+
+<script>
+  // ---------- Element selection (getElementById / querySelector) ----------
+  const form            = document.getElementById('regForm');
+  const nameInput        = document.getElementById('studentName');
+  const regInput          = document.getElementById('regNumber');
+  const deptSelect        = document.getElementById('department');
+  const yearSelect        = document.getElementById('yearOfStudy');
+
+  const previewContent    = document.getElementById('previewContent');
+  const emptyState        = document.getElementById('emptyState');
+  const removeWrap        = document.getElementById('removeWrap');
+  const removeBtn         = document.getElementById('removeBtn');
+  const clearFormBtn      = document.getElementById('clearFormBtn');
+  const entryNumberLabel  = document.getElementById('entryNumber');
+
+  let entryCount = 1;
+
+  // ---------- Helper: validation ----------
+  function setError(fieldId, hintId, message){
+    const field = document.getElementById(fieldId);
+    const hint  = document.getElementById(hintId);
+    field.classList.add('error');
+    hint.textContent = message;
+  }
+
+  function clearError(fieldId, hintId){
+    const field = document.getElementById(fieldId);
+    const hint  = document.getElementById(hintId);
+    field.classList.remove('error');
+    hint.textContent = '';
+  }
+
+  function validate(){
+    let valid = true;
+
+    if (nameInput.value.trim().length < 2){
+      setError('field-name', 'hint-name', 'Please enter the candidate\'s full name.');
+      valid = false;
+    } else {
+      clearError('field-name', 'hint-name');
+    }
+
+    if (regInput.value.trim().length < 3){
+      setError('field-reg', 'hint-reg', 'Please enter a valid register number.');
+      valid = false;
+    } else {
+      clearError('field-reg', 'hint-reg');
+    }
+
+    if (!deptSelect.value){
+      setError('field-dept', 'hint-dept', 'Please choose a department.');
+      valid = false;
+    } else {
+      clearError('field-dept', 'hint-dept');
+    }
+
+    if (!yearSelect.value){
+      setError('field-year', 'hint-year', 'Please choose the year of study.');
+      valid = false;
+    } else {
+      clearError('field-year', 'hint-year');
+    }
+
+    return valid;
+  }
+
+  // ---------- Build the profile card dynamically ----------
+  function buildProfileCard(data){
+    // Clear whatever is currently in the preview area
+    previewContent.textContent = '';
+
+    const card = document.createElement('div');
+    card.classList.add('profile-card');
+
+    // Wax-seal style badge
+    const seal = document.createElement('div');
+    seal.classList.add('seal');
+    seal.textContent = 'REGISTERED';
+    card.appendChild(seal);
+
+    // Header: initial badge + name + reg no.
+    const head = document.createElement('div');
+    head.classList.add('profile-head');
+
+    const initial = document.createElement('div');
+    initial.classList.add('profile-initial');
+    initial.textContent = data.name.trim().charAt(0).toUpperCase();
+
+    const nameBlock = document.createElement('div');
+    const nameEl = document.createElement('p');
+    nameEl.classList.add('profile-name');
+    nameEl.textContent = data.name;
+
+    const regEl = document.createElement('p');
+    regEl.classList.add('profile-reg');
+    regEl.textContent = 'Reg. No. ' + data.reg;
+
+    nameBlock.appendChild(nameEl);
+    nameBlock.appendChild(regEl);
+    head.appendChild(initial);
+    head.appendChild(nameBlock);
+
+    // Grid of details
+    const grid = document.createElement('div');
+    grid.classList.add('profile-grid');
+
+    const items = [
+      { k: 'Department', v: data.dept },
+      { k: 'Year of Study', v: data.year },
+      { k: 'Entry Number', v: '#' + String(data.entry).padStart(3, '0') },
+      { k: 'Status', v: 'Active Candidate' }
+    ];
+
+    items.forEach(item => {
+      const box = document.createElement('div');
+      box.classList.add('profile-item');
+
+      const k = document.createElement('span');
+      k.classList.add('k');
+      k.textContent = item.k;
+
+      const v = document.createElement('span');
+      v.classList.add('v');
+      v.textContent = item.v;
+
+      box.appendChild(k);
+      box.appendChild(v);
+      grid.appendChild(box);
+    });
+
+    // Timestamp footer row
+    const timeRow = document.createElement('div');
+    timeRow.classList.add('timestamp');
+
+    const timeText = document.createElement('span');
+    const now = new Date();
+    timeText.textContent = 'Recorded on ' + now.toLocaleDateString(undefined, { day:'numeric', month:'long', year:'numeric' }) + ' at ' + now.toLocaleTimeString(undefined, { hour:'2-digit', minute:'2-digit' });
+
+    const pill = document.createElement('span');
+    pill.classList.add('status-pill');
+    pill.textContent = 'Preview Only';
+
+    timeRow.appendChild(timeText);
+    timeRow.appendChild(pill);
+
+    card.appendChild(head);
+    card.appendChild(grid);
+    card.appendChild(timeRow);
+
+    previewContent.appendChild(card);
+
+    removeWrap.style.display = 'flex';
+  }
+
+  // ---------- Event: Display Profile (form submit) ----------
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+
+    if (!validate()) return;
+
+    const data = {
+      name:  nameInput.value.trim(),
+      reg:   regInput.value.trim(),
+      dept:  deptSelect.value,
+      year:  yearSelect.value,
+      entry: entryCount
+    };
+
+    buildProfileCard(data);
+  });
+
+  // ---------- Event: Remove Profile ----------
+  removeBtn.addEventListener('click', function(){
+    const card = previewContent.querySelector('.profile-card');
+    if (card){
+      card.style.transition = 'opacity .3s ease, transform .3s ease';
+      card.style.opacity = '0';
+      card.style.transform = 'translateY(10px) scale(.97)';
+
+      setTimeout(() => {
+        previewContent.textContent = '';
+        previewContent.appendChild(emptyState);
+        removeWrap.style.display = 'none';
+
+        // advance entry number for the next registration
+        entryCount++;
+        entryNumberLabel.textContent = String(entryCount).padStart(3, '0');
+      }, 280);
+    }
+  });
+
+  // ---------- Event: Clear Form ----------
+  clearFormBtn.addEventListener('click', function(){
+    form.reset();
+    ['field-name','field-reg','field-dept','field-year'].forEach((f, i) => {
+      const hints = ['hint-name','hint-reg','hint-dept','hint-year'];
+      clearError(f, hints[i]);
+    });
+  });
+
+  // ---------- Live-clear validation errors as the user types/selects ----------
+  nameInput.addEventListener('input', () => clearError('field-name','hint-name'));
+  regInput.addEventListener('input', () => clearError('field-reg','hint-reg'));
+  deptSelect.addEventListener('change', () => clearError('field-dept','hint-dept'));
+  yearSelect.addEventListener('change', () => clearError('field-year','hint-year'));
+</script>
+
+</body>
+</html>
