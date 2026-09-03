@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>University Course Enrollment &amp; Workload Intelligence Portal</title>
+  
+  <!-- Classical Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- Core Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Ambient Luxury Background Lighting -->
+  <div class="ambient-glow glow-top"></div>
+  <div class="ambient-glow glow-bottom"></div>
+
+  <!-- Main Container -->
+  <div class="app-wrapper">
+    
+    <!-- Grand Classical Header -->
+    <header class="grand-header">
+      <div class="header-top-bar">
+        <div class="academic-crest">
+          <div class="crest-icon">🏛️</div>
+          <div class="crest-text">
+            <span class="sub-department">Office of Academic Affairs • Faculty of Computing</span>
+            <span class="main-institution">University Course Enrollment &amp; Workload Intelligence</span>
+          </div>
+        </div>
+        <div class="header-status-badges">
+          <span class="status-pill live-pill"><span class="pulse-dot"></span> Localhost Engine Active</span>
+          <span class="status-pill assessment-pill">Academic Session 2026 • Official Release</span>
+        </div>
+      </div>
+
+      <div class="hero-content">
+        <div class="ornament-divider">
+          <span class="diamond">◆</span>
+          <span class="gold-line"></span>
+          <span class="laurel">⚜ COURSE ENROLLMENT INTELLIGENCE ⚜</span>
+          <span class="gold-line"></span>
+          <span class="diamond">◆</span>
+        </div>
+        <h1 class="portal-title">University Course Enrollment Analysis</h1>
+        <p class="portal-subtitle">
+          Executive Web Technology Portal: Structured XML Dataset, Interactive XPath Query Studio &amp; Dynamic XSLT Presentation
+        </p>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="nav-tabs">
+        <button class="nav-tab active" data-tab="dashboard">
+          <span class="tab-icon">📊</span> Executive Dashboard
+        </button>
+        <button class="nav-tab" data-tab="xslt-engine">
+          <span class="tab-icon">⚡</span> High Enrollment Catalog
+        </button>
+        <button class="nav-tab" data-tab="xpath-studio">
+          <span class="tab-icon">🔍</span> Course Query Explorer
+        </button>
+        <button class="nav-tab" data-tab="solutions">
+          <span class="tab-icon">📜</span> Academic Data Report
+        </button>
+        <button class="nav-tab" data-tab="raw-files">
+          <span class="tab-icon">📁</span> System Schemas &amp; Source
+        </button>
+      </nav>
+    </header>
+
+    <!-- Tab 1: Executive Dashboard (Data Interpretation) -->
+    <section id="tab-dashboard" class="tab-content active">
+      <!-- Scenario Overview Card -->
+      <div class="gold-card scenario-card">
+        <div class="card-header">
+          <div class="header-badge">EXECUTIVE SUMMARY</div>
+          <h2>Semester Workload &amp; Enrollment Distribution</h2>
+        </div>
+        <div class="card-body">
+          <p class="lead-text">
+            The University Academic Office maintains centralized semester course records in structured XML format. 
+            This portal analyzes course enrollment, credit distribution, and instructional mode to prepare 
+            the official semester workload allocation and teaching assistant deployment report.
+          </p>
+          <div class="scenario-meta-grid">
+            <div class="meta-box">
+              <span class="meta-label">Total Course Records</span>
+              <span class="meta-val" id="meta-course-count">5 Courses</span>
+            </div>
+            <div class="meta-box">
+              <span class="meta-label">Faculty Instructors</span>
+              <span class="meta-val">5 Senior Faculty</span>
+            </div>
+            <div class="meta-box">
+              <span class="meta-label">System Schema Standard</span>
+              <span class="meta-val">W3C XML / XPath / XSLT 1.0</span>
+            </div>
+            <div class="meta-box">
+              <span class="meta-label">Data Validation Status</span>
+              <span class="meta-val">Structurally Well-Formed</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Key Analytics Metrics -->
+      <div class="metric-grid">
+        <div class="metric-card gold-border">
+          <div class="metric-icon">👑</div>
+          <div class="metric-info">
+            <span class="metric-label">Peak Enrollment Course</span>
+            <span class="metric-value" id="kpi-highest-name">Artificial Intelligence</span>
+            <span class="metric-sub" id="kpi-highest-sub">72 Students (Dr. Meena)</span>
+          </div>
+        </div>
+
+        <div class="metric-card gold-border">
+          <div class="metric-icon">🔬</div>
+          <div class="metric-info">
+            <span class="metric-label">Minimum Enrollment Course</span>
+            <span class="metric-value" id="kpi-lowest-name">Web Tech Lab</span>
+            <span class="metric-sub" id="kpi-lowest-sub">36 Students (Dr. Ravi)</span>
+          </div>
+        </div>
+
+        <div class="metric-card gold-border">
+          <div class="metric-icon">📚</div>
+          <div class="metric-info">
+            <span class="metric-label">Theory Lecture Courses</span>
+            <span class="metric-value" id="kpi-theory-count">4 Courses</span>
+            <span class="metric-sub">80% of offerings (1 Practical)</span>
+          </div>
+        </div>
+
+        <div class="metric-card gold-border">
+          <div class="metric-icon">⭐</div>
+          <div class="metric-info">
+            <span class="metric-label">Core 4-Credit Courses</span>
+            <span class="metric-value" id="kpi-credit4-count">3 Courses</span>
+            <span class="metric-sub">WEB301, AI302, ML304</span>
+          </div>
+        </div>
+
+        <div class="metric-card gold-border alert-glow">
+          <div class="metric-icon">👥</div>
+          <div class="metric-info">
+            <span class="metric-label">Teaching Assistant Deployments</span>
+            <span class="metric-value text-accent" id="kpi-ta-count">2 Courses</span>
+            <span class="metric-sub">Enrollment &gt; 60 Students</span>
+          </div>
+        </div>
+
+        <div class="metric-card gold-border">
+          <div class="metric-icon">📈</div>
+          <div class="metric-info">
+            <span class="metric-label">Total Student Enrollments</span>
+            <span class="metric-value" id="kpi-total-students">272 Students</span>
+            <span class="metric-sub">Average: 54.4 per course</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Visualization & Workload Breakdown Section -->
+      <div class="dual-column-grid">
+        <!-- Visual Enrollment Chart -->
+        <div class="gold-card chart-card">
+          <div class="card-header flex-header">
+            <div>
+              <div class="header-badge">VISUAL ANALYTICS</div>
+              <h3>Course Enrollment Distribution</h3>
+            </div>
+            <div class="chart-legend">
+              <span class="legend-item"><span class="legend-dot dot-gold"></span> &gt; 60 (TA Assigned)</span>
+              <span class="legend-item"><span class="legend-dot dot-blue"></span> 41–60 (High Enrollment)</span>
+              <span class="legend-item"><span class="legend-dot dot-purple"></span> &le; 40 (Standard)</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="svg-chart-container" id="enrollment-chart">
+              <svg viewBox=0 0 600 260 style=width: 100%; height: 100%; overflow: visible; xmlns=http://www.w3.org/2000/svg>
+  <defs>
+    <linearGradient id=gradBar0 x1=0% y1=0% x2=0% y2=100%>
+      <stop offset=0% stop-color=#38bdf8/>
+      <stop offset=100% stop-color=#2563eb/>
+    </linearGradient>
+    <linearGradient id=gradBar1 x1=0% y1=0% x2=0% y2=100%>
+      <stop offset=0% stop-color=#fbbf24/>
+      <stop offset=100% stop-color=#f59e0b/>
+    </linearGradient>
+    <linearGradient id=gradBar2 x1=0% y1=0% x2=0% y2=100%>
+      <stop offset=0% stop-color=#c084fc/>
+      <stop offset=100% stop-color=#9333ea/>
+    </linearGradient>
+    <linearGradient id=gradBar3 x1=0% y1=0% x2=0% y2=100%>
+      <stop offset=0% stop-color=#fb7185/>
+      <stop offset=100% stop-color=#e11d48/>
+    </linearGradient>
+    <linearGradient id=gradBar4 x1=0% y1=0% x2=0% y2=100%>
+      <stop offset=0% stop-color=#34d399/>
+      <stop offset=100% stop-color=#059669/>
+    </linearGradient>
+    <filter id=glow x=-20% y=-20% width=140% height=140%>
+      <feGaussianBlur stdDeviation=4 result=blur />
+      <feComposite in=SourceGraphic in2=blur operator=over/>
+    </filter>
+  </defs>
+
+  <line x1=50 y1=30 x2=570 y2=30 stroke=rgba(255,255,255,0.08) stroke-dasharray=3,3/>
+  <line x1=50 y1=125 x2=570 y2=125 stroke=rgba(255,255,255,0.08) stroke-dasharray=3,3/>
+  <line x1=50 y1=220 x2=570 y2=220 stroke=rgba(255,255,255,0.2)/>
+
+  <line x1=50 y1=77.5 x2=570 y2=77.5 stroke=#f43f5e stroke-width=2 stroke-dasharray=5,4 filter=url(#glow)/>
+  <text x=565 y=71.5 fill=#fb7185 font-size=11 font-family='Fira Code', monospace text-anchor=end font-weight=700>TA Policy Limit: 60</text>
+
+  <line x1=50 y1=125 x2=570 y2=125 stroke=#f59e0b stroke-width=2 stroke-dasharray=4,4/>
+  <text x=565 y=119 fill=#fbbf24 font-size=11 font-family='Fira Code', monospace text-anchor=end font-weight=700>High Enrollment: 40</text>
+
+  <text x=40 y=34 fill=#94a3b8 font-size=10 text-anchor=end>80</text>
+  <text x=40 y=129 fill=#94a3b8 font-size=10 text-anchor=end>40</text>
+  <text x=40 y=224 fill=#94a3b8 font-size=10 text-anchor=end>0</text>
+
+  <g class=chart-bar-group style=cursor: pointer;>
+    <title>Web Technology (WEB301)&#10;Faculty: Dr. Arun&#10;Enrollment: 58&#10;Credits: 4 | Type: Theory</title>
+    <rect x=74 y=82.25 width=60 height=137.75 rx=5 fill=url(#gradBar0) filter=url(#glow)></rect>
+    <text x=104 y=74.25 fill=#ffffff font-size=12 font-weight=700 text-anchor=middle font-family='Fira Code', monospace>58</text>
+    <text x=104 y=240 fill=#cbd5e1 font-size=11 font-weight=600 text-anchor=middle font-family='Fira Code', monospace>WEB301</text>
+  </g>
+
+  <g class=chart-bar-group style=cursor: pointer;>
+    <title>Artificial Intelligence (AI302)&#10;Faculty: Dr. Meena&#10;Enrollment: 72&#10;Credits: 4 | Type: Theory</title>
+    <rect x=174 y=49 width=60 height=171 rx=5 fill=url(#gradBar1) filter=url(#glow)></rect>
+    <text x=204 y=41 fill=#ffffff font-size=12 font-weight=700 text-anchor=middle font-family='Fira Code', monospace>72</text>
+    <text x=204 y=240 fill=#cbd5e1 font-size=11 font-weight=600 text-anchor=middle font-family='Fira Code', monospace>AI302</text>
+  </g>
+
+  <g class=chart-bar-group style=cursor: pointer;>
+    <title>Web Technology Laboratory (WEB303)&#10;Faculty: Dr. Ravi&#10;Enrollment: 36&#10;Credits: 2 | Type: Practical</title>
+    <rect x=274 y=134.5 width=60 height=85.5 rx=5 fill=url(#gradBar2) filter=url(#glow)></rect>
+    <text x=304 y=126.5 fill=#ffffff font-size=12 font-weight=700 text-anchor=middle font-family='Fira Code', monospace>36</text>
+    <text x=304 y=240 fill=#cbd5e1 font-size=11 font-weight=600 text-anchor=middle font-family='Fira Code', monospace>WEB303</text>
+  </g>
+
+  <g class=chart-bar-group style=cursor: pointer;>
+    <title>Machine Learning (ML304)&#10;Faculty: Dr. Priya&#10;Enrollment: 64&#10;Credits: 4 | Type: Theory</title>
+    <rect x=374 y=68 width=60 height=152 rx=5 fill=url(#gradBar3) filter=url(#glow)></rect>
+    <text x=404 y=60 fill=#ffffff font-size=12 font-weight=700 text-anchor=middle font-family='Fira Code', monospace>64</text>
+    <text x=404 y=240 fill=#cbd5e1 font-size=11 font-weight=600 text-anchor=middle font-family='Fira Code', monospace>ML304</text>
+  </g>
+
+  <g class=chart-bar-group style=cursor: pointer;>
+    <title>Database Systems (DB305)&#10;Faculty: Dr. Kumar&#10;Enrollment: 42&#10;Credits: 3 | Type: Theory</title>
+    <rect x=474 y=120.25 width=60 height=99.75 rx=5 fill=url(#gradBar4) filter=url(#glow)></rect>
+    <text x=504 y=112.25 fill=#ffffff font-size=12 font-weight=700 text-anchor=middle font-family='Fira Code', monospace>42</text>
+    <text x=504 y=240 fill=#cbd5e1 font-size=11 font-weight=600 text-anchor=middle font-family='Fira Code', monospace>DB305</text>
+  </g>
+</svg>
+            </div>
+            <div class="chart-threshold-notes">
+              <div class="note-pill">
+                <span class="threshold-line line-red"></span> Red Dashed Line: Institutional TA Support Threshold (60 Students)
+              </div>
+              <div class="note-pill">
+                <span class="threshold-line line-gold"></span> Gold Dashed Line: High Enrollment Threshold (40 Students)
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Academic Recommendation / Workload Advice -->
+        <div class="gold-card advice-card">
+          <div class="card-header">
+            <div class="header-badge">RESOURCE ALLOCATION</div>
+            <h3>Teaching Assistant Deployment Decisions</h3>
+          </div>
+          <div class="card-body">
+            <p class="card-intro">
+              <strong>Institutional Policy:</strong> Courses with student enrollments strictly exceeding <strong>60 students</strong> require an additional Teaching Assistant (TA) to assist faculty with tutorial groups, lab supervision, and assessment evaluation.
+            </p>
+            <div class="ta-recommendation-list">
+              <div class="ta-rec-item qualified">
+                <div class="rec-icon">✓</div>
+                <div class="rec-details">
+                  <h4>AI302 — Artificial Intelligence</h4>
+                  <p class="rec-meta">Faculty: <strong>Dr. Meena</strong> • Enrollment: <strong class="val-highlight">72 Students</strong> (+12 above capacity)</p>
+                  <span class="rec-badge badge-allocated">Additional TA Assigned</span>
+                </div>
+              </div>
+              <div class="ta-rec-item qualified">
+                <div class="rec-icon">✓</div>
+                <div class="rec-details">
+                  <h4>ML304 — Machine Learning</h4>
+                  <p class="rec-meta">Faculty: <strong>Dr. Priya</strong> • Enrollment: <strong class="val-highlight">64 Students</strong> (+4 above capacity)</p>
+                  <span class="rec-badge badge-allocated">Additional TA Assigned</span>
+                </div>
+              </div>
+              <div class="ta-rec-item not-qualified">
+                <div class="rec-icon">✗</div>
+                <div class="rec-details">
+                  <h4>WEB301 — Web Technology</h4>
+                  <p class="rec-meta">Faculty: <strong>Dr. Arun</strong> • Enrollment: <strong>58 Students</strong> (Within single-instructor threshold)</p>
+                  <span class="rec-badge badge-standard">Standard Faculty Staffing</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 2: High Enrollment Catalog (XSLT Presentation) -->
+    <section id="tab-xslt-engine" class="tab-content">
+      <div class="gold-card">
+        <div class="card-header flex-header">
+          <div>
+            <div class="header-badge">XSLT TRANSFORMATION PIPELINE</div>
+            <h2>High Enrollment Courses</h2>
+            <p class="sub-tagline">Dynamic presentation transformed directly from <code>courses.xml</code> via <code>courses.xsl</code> stylesheet</p>
+          </div>
+          <div class="card-actions">
+            <button class="btn btn-secondary" id="btn-view-xsl-source">
+              <span>📄</span> View courses.xsl
+            </button>
+            <button class="btn btn-primary" id="btn-retransform">
+              <span>🔄</span> Refresh Table
+            </button>
+          </div>
+        </div>
+
+        <div class="card-body">
+          <!-- Dynamic Controls Bar -->
+          <div class="interactive-controls-bar">
+            <div class="control-group">
+              <label for="threshold-slider" class="control-label">
+                Enrollment Filter Threshold: <strong id="threshold-val">Students &gt; 40</strong> (Standard Cutoff)
+              </label>
+              <div class="slider-wrapper">
+                <input type="range" id="threshold-slider" min="20" max="75" value="40" step="1">
+                <button class="btn btn-sm btn-outline" id="btn-reset-threshold">Reset to Standard (&gt; 40)</button>
+              </div>
+            </div>
+            <div class="control-group">
+              <label class="control-label">Order Courses By:</label>
+              <div class="toggle-group">
+                <button class="toggle-btn active" data-sort="students-desc">Enrollment (Desc) ⬇</button>
+                <button class="toggle-btn" data-sort="students-asc">Enrollment (Asc) ⬆</button>
+                <button class="toggle-btn" data-sort="code">Course Code</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Transformation Status Bar -->
+          <div class="xslt-status-ribbon">
+            <div class="ribbon-item">
+              <span class="label">Transformation Engine:</span>
+              <span class="value" id="engine-status">Native W3C XSLTProcessor</span>
+            </div>
+            <div class="ribbon-item">
+              <span class="label">Active XPath Predicate:</span>
+              <code class="code-pill" id="current-xpath-cond">courses/course[students &gt; 40]</code>
+            </div>
+            <div class="ribbon-item">
+              <span class="label">Matching Courses:</span>
+              <span class="value" id="xslt-match-count">4 Courses</span>
+            </div>
+          </div>
+
+          <!-- Live Transformed Output View -->
+          <div class="xslt-output-container">
+            <div class="xslt-frame-wrapper" id="xslt-result-frame">
+              <div class=rendered-table-wrapper>
+  <div class=rendered-report-header>
+    <div>
+      <h2>High Enrollment Courses</h2>
+      <p class=sub>Dynamic Presentation Generated via W3C XSLT 1.0 Specification</p>
+    </div>
+  </div>
+  <table class=xslt-styled-table>
+    <thead>
+      <tr>
+        <th>Course Code</th>
+        <th>Course Name</th>
+        <th>Faculty</th>
+        <th style=text-align:center;>Students</th>
+        <th style=text-align:center;>Credits</th>
+        <th style=text-align:center;>Type</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class=course-code-cell>AI302</td>
+        <td><strong style=color:#ffffff;>Artificial Intelligence</strong></td>
+        <td>Dr. Meena</td>
+        <td style=text-align:center;><span class=students-tag high-enroll>72</span></td>
+        <td style=text-align:center;><span class=credits-badge>4</span></td>
+        <td style=text-align:center;><span style=color: #94a3b8; font-size:12px;>Theory</span></td>
+      </tr>
+      <tr>
+        <td class=course-code-cell>ML304</td>
+        <td><strong style=color:#ffffff;>Machine Learning</strong></td>
+        <td>Dr. Priya</td>
+        <td style=text-align:center;><span class=students-tag high-enroll>64</span></td>
+        <td style=text-align:center;><span class=credits-badge>4</span></td>
+        <td style=text-align:center;><span style=color: #94a3b8; font-size:12px;>Theory</span></td>
+      </tr>
+      <tr>
+        <td class=course-code-cell>WEB301</td>
+        <td><strong style=color:#ffffff;>Web Technology</strong></td>
+        <td>Dr. Arun</td>
+        <td style=text-align:center;><span class=students-tag high-enroll>58</span></td>
+        <td style=text-align:center;><span class=credits-badge>4</span></td>
+        <td style=text-align:center;><span style=color: #94a3b8; font-size:12px;>Theory</span></td>
+      </tr>
+      <tr>
+        <td class=course-code-cell>DB305</td>
+        <td><strong style=color:#ffffff;>Database Systems</strong></td>
+        <td>Dr. Kumar</td>
+        <td style=text-align:center;><span class=students-tag high-enroll>42</span></td>
+        <td style=text-align:center;><span class=credits-badge>3</span></td>
+        <td style=text-align:center;><span style=color: #94a3b8; font-size:12px;>Theory</span></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+            </div>
+          </div>
+
+          <!-- Transformation Pipeline Specifications -->
+          <div class="compliance-box">
+            <h4>Transformation Pipeline Specifications</h4>
+            <div class="compliance-grid">
+              <div class="comp-item checked">
+                <span class="check-icon">✓</span>
+                <span><strong>High-Enrollment Filter:</strong> Selects courses having more than 40 students via predicate <code>[students &gt; 40]</code></span>
+              </div>
+              <div class="comp-item checked">
+                <span class="check-icon">✓</span>
+                <span><strong>Descending Enrollment Ordering:</strong> Sorted via <code>&lt;xsl:sort select="students" data-type="number" order="descending"/&gt;</code></span>
+              </div>
+              <div class="comp-item checked">
+                <span class="check-icon">✓</span>
+                <span><strong>Standard Section Header:</strong> Displays official <em>"High Enrollment Courses"</em> title</span>
+              </div>
+              <div class="comp-item checked">
+                <span class="check-icon">✓</span>
+                <span><strong>Embedded XPath Logic:</strong> Full conditional selection embedded within the stylesheet template</span>
+              </div>
+              <div class="comp-item checked">
+                <span class="check-icon">✓</span>
+                <span><strong>W3C Valid HTML Output:</strong> Semantic HTML table with complete headings and column metadata</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 3: Course Query Explorer (XPath Studio) -->
+    <section id="tab-xpath-studio" class="tab-content">
+      <div class="gold-card">
+        <div class="card-header">
+          <div class="header-badge">XPATH QUERY ENGINE</div>
+          <h2>Course Data Query Explorer</h2>
+          <p class="sub-tagline">Execute targeted XPath data selection expressions directly against the centralized <code>courses.xml</code> repository</p>
+        </div>
+
+        <div class="card-body">
+          <!-- Custom Query Bar -->
+          <div class="xpath-search-bar">
+            <div class="search-prefix">XPath</div>
+            <input type="text" id="custom-xpath-input" class="xpath-input" placeholder="e.g. /courses/course[students > 50]" value="/courses/course">
+            <button class="btn btn-primary" id="btn-run-custom-xpath">
+              <span>▶</span> Run Query
+            </button>
+            <button class="btn btn-secondary" id="btn-clear-xpath">Clear</button>
+          </div>
+
+          <!-- Preset Query Directory -->
+          <div class="preset-queries-section">
+            <div class="section-label">Institutional Query Presets:</div>
+            <div class="preset-btn-grid">
+              <button class="preset-btn active" data-q="a" data-xpath="/courses/course">
+                <span class="q-tag">1</span> All Course Records
+              </button>
+              <button class="preset-btn" data-q="b" data-xpath="/courses/course/name">
+                <span class="q-tag">2</span> Course Directory (Names)
+              </button>
+              <button class="preset-btn" data-q="c" data-xpath="/courses/course[students > 50]">
+                <span class="q-tag">3</span> High Enrollment (&gt; 50 Students)
+              </button>
+              <button class="preset-btn" data-q="d" data-xpath="/courses/course[credits = 4]">
+                <span class="q-tag">4</span> Core 4-Credit Offerings
+              </button>
+              <button class="preset-btn" data-q="e" data-xpath="/courses/course[type = 'Theory']">
+                <span class="q-tag">5</span> Theory Lecture Courses
+              </button>
+              <button class="preset-btn" data-q="f" data-xpath="/courses/course[type = 'Theory' and students > 50]/name">
+                <span class="q-tag">6</span> Theory Courses with &gt; 50 Students
+              </button>
+              <button class="preset-btn" data-q="g" data-xpath="/courses/course[credits >= 4]/faculty">
+                <span class="q-tag">7</span> Senior Faculty (Courses &ge; 4 Credits)
+              </button>
+              <button class="preset-btn" data-q="h" data-xpath="/courses/course[@id = 'C104']">
+                <span class="q-tag">8</span> Course Record: ML304 (ID: C104)
+              </button>
+              <button class="preset-btn" data-q="i" data-xpath="/courses/course[1]">
+                <span class="q-tag">9</span> Primary Catalog Offering (First Record)
+              </button>
+              <button class="preset-btn" data-q="j" data-xpath="/courses/course[last()]">
+                <span class="q-tag">10</span> Concluding Catalog Offering (Last Record)
+              </button>
+            </div>
+          </div>
+
+          <!-- Evaluation Results Display -->
+          <div class="xpath-results-panel">
+            <div class="results-header">
+              <div class="results-title-group">
+                <span class="results-title">Query Results</span>
+                <span class="result-badge" id="xpath-node-count">5 Nodes Matched</span>
+                <span class="time-badge" id="xpath-exec-time">Execution: ~1.2ms</span>
+              </div>
+              <div class="results-actions">
+                <button class="btn btn-sm btn-outline" id="btn-copy-xpath-result">Copy Extracted Records</button>
+              </div>
+            </div>
+
+            <!-- Active Query Summary -->
+            <div class="active-query-card">
+              <div class="query-info-item">
+                <span class="lbl">Active Expression:</span>
+                <code class="expr-code" id="active-expr-display">/courses/course</code>
+              </div>
+              <div class="query-info-item" id="exam-desc-wrapper">
+                <span class="lbl">Query Objective:</span>
+                <span class="expr-desc" id="active-desc-display">Select all course records available in the XML document.</span>
+              </div>
+            </div>
+
+            <!-- Matched Nodes View -->
+            <div class="nodes-container" id="matched-nodes-container">
+              <div class=node-card>
+  <div class=node-top>
+    <span class=node-id>@id=C101</span>
+    <span class=node-tag>&lt;course&gt; [1]</span>
+  </div>
+  <div class=node-row><span class=node-label>Code:</span><span class=node-val>WEB301</span></div>
+  <div class=node-row><span class=node-label>Name:</span><span class=node-val>Web Technology</span></div>
+  <div class=node-row><span class=node-label>Faculty:</span><span class=node-val>Dr. Arun</span></div>
+  <div class=node-row><span class=node-label>Students:</span><span class=node-val style=color: #fbbf24;>58</span></div>
+  <div class=node-row><span class=node-label>Credits:</span><span class=node-val>4</span></div>
+  <div class=node-row><span class=node-label>Type:</span><span class=node-val>Theory</span></div>
+</div>
+<div class=node-card>
+  <div class=node-top>
+    <span class=node-id>@id=C102</span>
+    <span class=node-tag>&lt;course&gt; [2]</span>
+  </div>
+  <div class=node-row><span class=node-label>Code:</span><span class=node-val>AI302</span></div>
+  <div class=node-row><span class=node-label>Name:</span><span class=node-val>Artificial Intelligence</span></div>
+  <div class=node-row><span class=node-label>Faculty:</span><span class=node-val>Dr. Meena</span></div>
+  <div class=node-row><span class=node-label>Students:</span><span class=node-val style=color: #fbbf24;>72</span></div>
+  <div class=node-row><span class=node-label>Credits:</span><span class=node-val>4</span></div>
+  <div class=node-row><span class=node-label>Type:</span><span class=node-val>Theory</span></div>
+</div>
+<div class=node-card>
+  <div class=node-top>
+    <span class=node-id>@id=C103</span>
+    <span class=node-tag>&lt;course&gt; [3]</span>
+  </div>
+  <div class=node-row><span class=node-label>Code:</span><span class=node-val>WEB303</span></div>
+  <div class=node-row><span class=node-label>Name:</span><span class=node-val>Web Technology Laboratory</span></div>
+  <div class=node-row><span class=node-label>Faculty:</span><span class=node-val>Dr. Ravi</span></div>
+  <div class=node-row><span class=node-label>Students:</span><span class=node-val style=color: #fbbf24;>36</span></div>
+  <div class=node-row><span class=node-label>Credits:</span><span class=node-val>2</span></div>
+  <div class=node-row><span class=node-label>Type:</span><span class=node-val>Practical</span></div>
+</div>
+<div class=node-card>
+  <div class=node-top>
+    <span class=node-id>@id=C104</span>
+    <span class=node-tag>&lt;course&gt; [4]</span>
+  </div>
+  <div class=node-row><span class=node-label>Code:</span><span class=node-val>ML304</span></div>
+  <div class=node-row><span class=node-label>Name:</span><span class=node-val>Machine Learning</span></div>
+  <div class=node-row><span class=node-label>Faculty:</span><span class=node-val>Dr. Priya</span></div>
+  <div class=node-row><span class=node-label>Students:</span><span class=node-val style=color: #fbbf24;>64</span></div>
+  <div class=node-row><span class=node-label>Credits:</span><span class=node-val>4</span></div>
+  <div class=node-row><span class=node-label>Type:</span><span class=node-val>Theory</span></div>
+</div>
+<div class=node-card>
+  <div class=node-top>
+    <span class=node-id>@id=C105</span>
+    <span class=node-tag>&lt;course&gt; [5]</span>
+  </div>
+  <div class=node-row><span class=node-label>Code:</span><span class=node-val>DB305</span></div>
+  <div class=node-row><span class=node-label>Name:</span><span class=node-val>Database Systems</span></div>
+  <div class=node-row><span class=node-label>Faculty:</span><span class=node-val>Dr. Kumar</span></div>
+  <div class=node-row><span class=node-label>Students:</span><span class=node-val style=color: #fbbf24;>42</span></div>
+  <div class=node-row><span class=node-label>Credits:</span><span class=node-val>3</span></div>
+  <div class=node-row><span class=node-label>Type:</span><span class=node-val>Theory</span></div>
+</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 4: Academic Data Report & Analytics -->
+    <section id="tab-solutions" class="tab-content">
+      <div class="gold-card">
+        <div class="card-header flex-header">
+          <div>
+            <div class="header-badge">ACADEMIC AUDIT</div>
+            <h2>Course Enrollment &amp; Schema Technical Report</h2>
+            <p class="sub-tagline">Comprehensive documentation of XML structure, XPath queries, XSL transformations, and workload analytics</p>
+          </div>
+          <div>
+            <button class="btn btn-primary" id="btn-print-solutions">🖨️ Print / Save Report</button>
+          </div>
+        </div>
+
+        <div class="card-body">
+          <div class="solutions-accordion">
+            
+            <!-- Section 1: XML Architecture -->
+            <div class="accordion-item open">
+              <div class="accordion-header">
+                <span class="acc-q">SECTION 1</span>
+                <span class="acc-title">XML Schema Architecture &amp; Structural Integrity</span>
+                <span class="acc-marks">Data Integrity Verified</span>
+              </div>
+              <div class="accordion-body">
+                <div class="qa-grid">
+                  <div class="qa-card">
+                    <div class="qa-sub">Root Element Designation</div>
+                    <div class="qa-ans"><code>&lt;courses&gt;</code></div>
+                    <div class="qa-just"><strong>Architecture Role:</strong> Represents the outermost container document root wrapping all course records without an enclosing parent.</div>
+                  </div>
+                  <div class="qa-card">
+                    <div class="qa-sub">Repeating Entity Element</div>
+                    <div class="qa-ans"><code>&lt;course&gt;</code></div>
+                    <div class="qa-just"><strong>Architecture Role:</strong> Encapsulates an individual course offering with metadata fields (code, name, faculty, students, credits, type).</div>
+                  </div>
+                  <div class="qa-card">
+                    <div class="qa-sub">Primary Identification Attribute</div>
+                    <div class="qa-ans"><code>id</code> attribute of <code>&lt;course&gt;</code> (e.g. <code>id="C101"</code>)</div>
+                    <div class="qa-just"><strong>Architecture Role:</strong> Provides a unique primary key identifier for indexing each distinct offering in the semester catalog.</div>
+                  </div>
+                  <div class="qa-card">
+                    <div class="qa-sub">Quantitative Numeric Elements</div>
+                    <div class="qa-ans"><code>&lt;students&gt;</code> and <code>&lt;credits&gt;</code></div>
+                    <div class="qa-just"><strong>Architecture Role:</strong> Store quantitative integer values enabling arithmetic aggregations, sorting, and conditional threshold filters.</div>
+                  </div>
+                  <div class="qa-card full-span">
+                    <div class="qa-sub">Structural Well-Formedness Certification</div>
+                    <div class="qa-ans text-gold"><strong>Fully Well-Formed under W3C XML Standards</strong></div>
+                    <div class="qa-just">
+                      <strong>Conformance Justifications:</strong>
+                      <ul class="just-list">
+                        <li><strong>Standard Declaration:</strong> Initiates with standard XML prolog <code>&lt;?xml version="1.0" encoding="UTF-8"?&gt;</code>.</li>
+                        <li><strong>Singular Root:</strong> Exactly one master root element (<code>&lt;courses&gt;</code>) bounds the entire dataset.</li>
+                        <li><strong>Strict Tag Pairing:</strong> Every opening element is completed with an identically matched closing tag.</li>
+                        <li><strong>Proper Hierarchical Nesting:</strong> Clean tree hierarchy without overlapping or crossing tags.</li>
+                        <li><strong>Attribute Quoting:</strong> All attribute values are strictly enclosed in quotation marks (<code>id="C101"</code>).</li>
+                        <li><strong>Consistent Casing:</strong> Rigorous case matching across all tag identifiers.</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Section 2: XPath Directory -->
+            <div class="accordion-item open">
+              <div class="accordion-header">
+                <span class="acc-q">SECTION 2</span>
+                <span class="acc-title">XPath Data Extraction Directory</span>
+                <span class="acc-marks">10 Queries Conformance</span>
+              </div>
+              <div class="accordion-body">
+                <div class="table-responsive">
+                  <table class="solutions-table">
+                    <thead>
+                      <tr>
+                        <th>Item</th>
+                        <th>Selection Requirement</th>
+                        <th>XPath Expression</th>
+                        <th>Extracted Output / Matched Records</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><strong>1</strong></td>
+                        <td>All course records</td>
+                        <td><code>/courses/course</code></td>
+                        <td>All 5 <code>&lt;course&gt;</code> elements (C101, C102, C103, C104, C105)</td>
+                      </tr>
+                      <tr>
+                        <td><strong>2</strong></td>
+                        <td>Names of all courses</td>
+                        <td><code>/courses/course/name</code></td>
+                        <td>Web Technology, Artificial Intelligence, Web Technology Laboratory, Machine Learning, Database Systems</td>
+                      </tr>
+                      <tr>
+                        <td><strong>3</strong></td>
+                        <td>Courses having more than 50 students</td>
+                        <td><code>/courses/course[students &gt; 50]</code></td>
+                        <td>3 Courses: C101 (58 students), C102 (72 students), C104 (64 students)</td>
+                      </tr>
+                      <tr>
+                        <td><strong>4</strong></td>
+                        <td>Courses carrying 4 credits</td>
+                        <td><code>/courses/course[credits = 4]</code></td>
+                        <td>3 Courses: C101 (WEB301), C102 (AI302), C104 (ML304)</td>
+                      </tr>
+                      <tr>
+                        <td><strong>5</strong></td>
+                        <td>Courses whose type is Theory</td>
+                        <td><code>/courses/course[type = 'Theory']</code></td>
+                        <td>4 Courses: C101, C102, C104, C105</td>
+                      </tr>
+                      <tr>
+                        <td><strong>6</strong></td>
+                        <td>Names of Theory courses having more than 50 students</td>
+                        <td><code>/courses/course[type = 'Theory' and students &gt; 50]/name</code></td>
+                        <td>Web Technology, Artificial Intelligence, Machine Learning</td>
+                      </tr>
+                      <tr>
+                        <td><strong>7</strong></td>
+                        <td>Faculty members handling courses with at least 4 credits</td>
+                        <td><code>/courses/course[credits &gt;= 4]/faculty</code></td>
+                        <td>Dr. Arun, Dr. Meena, Dr. Priya</td>
+                      </tr>
+                      <tr>
+                        <td><strong>8</strong></td>
+                        <td>Target course record with id C104</td>
+                        <td><code>/courses/course[@id = 'C104']</code></td>
+                        <td>Course C104: ML304 (Machine Learning, Dr. Priya)</td>
+                      </tr>
+                      <tr>
+                        <td><strong>9</strong></td>
+                        <td>First course available in the catalog</td>
+                        <td><code>/courses/course[1]</code></td>
+                        <td>First Course: C101 (WEB301 - Web Technology)</td>
+                      </tr>
+                      <tr>
+                        <td><strong>10</strong></td>
+                        <td>Last course available in the catalog</td>
+                        <td><code>/courses/course[last()]</code></td>
+                        <td>Last Course: C105 (DB305 - Database Systems)</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- Section 3: XSLT Presentation Architecture -->
+            <div class="accordion-item open">
+              <div class="accordion-header">
+                <span class="acc-q">SECTION 3</span>
+                <span class="acc-title">XSLT Stylesheet Transformation Design</span>
+                <span class="acc-marks">W3C XSLT 1.0</span>
+              </div>
+              <div class="accordion-body">
+                <p class="section-desc">
+                  The XSLT stylesheet (<code>courses.xsl</code>) transforms raw XML into an executive HTML table meeting all departmental presentation criteria:
+                </p>
+                <div class="xslt-breakdown-grid">
+                  <div class="xslt-code-snippet">
+                    <pre><code>&lt;!-- XSLT Stylesheet Logic: High Enrollment Filtering &amp; Sorting --&gt;
+&lt;h2&gt;High Enrollment Courses&lt;/h2&gt;
+&lt;table border="1"&gt;
+  &lt;tr&gt;
+    &lt;th&gt;Course Code&lt;/th&gt;&lt;th&gt;Course Name&lt;/th&gt;&lt;th&gt;Faculty&lt;/th&gt;
+    &lt;th&gt;Students&lt;/th&gt;&lt;th&gt;Credits&lt;/th&gt;&lt;th&gt;Type&lt;/th&gt;
+  &lt;/tr&gt;
+  &lt;xsl:for-each select="courses/course[students &gt; 40]"&gt;
+    &lt;xsl:sort select="students" data-type="number" order="descending"/&gt;
+    &lt;tr&gt;
+      &lt;td&gt;&lt;xsl:value-of select="code"/&gt;&lt;/td&gt;
+      &lt;td&gt;&lt;xsl:value-of select="name"/&gt;&lt;/td&gt;
+      &lt;td&gt;&lt;xsl:value-of select="faculty"/&gt;&lt;/td&gt;
+      &lt;td&gt;&lt;xsl:value-of select="students"/&gt;&lt;/td&gt;
+      &lt;td&gt;&lt;xsl:value-of select="credits"/&gt;&lt;/td&gt;
+      &lt;td&gt;&lt;xsl:value-of select="type"/&gt;&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/xsl:for-each&gt;
+&lt;/table&gt;</code></pre>
+                  </div>
+                  <div class="xslt-explanation">
+                    <h4>Transformed Output Table:</h4>
+                    <table class="simple-table">
+                      <thead>
+                        <tr>
+                          <th>Code</th>
+                          <th>Course Name</th>
+                          <th>Faculty</th>
+                          <th>Students</th>
+                          <th>Credits</th>
+                          <th>Type</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr><td><strong>AI302</strong></td><td>Artificial Intelligence</td><td>Dr. Meena</td><td><span class="badge-num">72</span></td><td>4</td><td>Theory</td></tr>
+                        <tr><td><strong>ML304</strong></td><td>Machine Learning</td><td>Dr. Priya</td><td><span class="badge-num">64</span></td><td>4</td><td>Theory</td></tr>
+                        <tr><td><strong>WEB301</strong></td><td>Web Technology</td><td>Dr. Arun</td><td><span class="badge-num">58</span></td><td>4</td><td>Theory</td></tr>
+                        <tr><td><strong>DB305</strong></td><td>Database Systems</td><td>Dr. Kumar</td><td><span class="badge-num">42</span></td><td>3</td><td>Theory</td></tr>
+                      </tbody>
+                    </table>
+                    <p class="note-text"><em>Excluded:</em> <code>WEB303</code> Web Technology Laboratory (36 students &le; 40 threshold).</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Section 4: Workload & TA Allocation Analysis -->
+            <div class="accordion-item open">
+              <div class="accordion-header">
+                <span class="acc-q">SECTION 4</span>
+                <span class="acc-title">Semester Workload &amp; Teaching Assistant Allocations</span>
+                <span class="acc-marks">Executive Findings</span>
+              </div>
+              <div class="accordion-body">
+                <div class="interpretation-grid">
+                  <div class="interp-card">
+                    <span class="q-label">Peak Enrollment Finding</span>
+                    <div class="res-title">Artificial Intelligence (AI302)</div>
+                    <p><strong>72 Students</strong> enrolled under <strong>Dr. Meena</strong> (Highest across the university).</p>
+                  </div>
+                  <div class="interp-card">
+                    <span class="q-label">Minimum Enrollment Finding</span>
+                    <div class="res-title">Web Technology Laboratory (WEB303)</div>
+                    <p><strong>36 Students</strong> enrolled under <strong>Dr. Ravi</strong> (Laboratory offering).</p>
+                  </div>
+                  <div class="interp-card">
+                    <span class="q-label">Instructional Mode Breakdown</span>
+                    <div class="res-title">4 Theory / 1 Practical Course</div>
+                    <p>WEB301, AI302, ML304, and DB305 are Theory lectures; WEB303 is Practical Laboratory.</p>
+                  </div>
+                  <div class="interp-card">
+                    <span class="q-label">Core 4-Credit Offerings</span>
+                    <div class="res-title">3 Core Courses</div>
+                    <p>WEB301 (Web Technology), AI302 (AI), and ML304 (Machine Learning).</p>
+                  </div>
+                  <div class="interp-card full-span">
+                    <span class="q-label">Teaching Assistant Support Allocations</span>
+                    <div class="res-title">2 Courses Granted Additional Teaching Assistant Support</div>
+                    <p><strong>Workload Policy Rule:</strong> Any course with enrollments strictly greater than <strong>60 students</strong> receives dedicated Teaching Assistant allocation.</p>
+                    <ul class="styled-list">
+                      <li><strong>Artificial Intelligence (AI302):</strong> 72 students (&gt; 60 limit) — <strong>1 Additional TA Assigned</strong> to assist Dr. Meena.</li>
+                      <li><strong>Machine Learning (ML304):</strong> 64 students (&gt; 60 limit) — <strong>1 Additional TA Assigned</strong> to assist Dr. Priya.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 5: Raw Source Code Inspector -->
+    <section id="tab-raw-files" class="tab-content">
+      <div class="gold-card">
+        <div class="card-header flex-header">
+          <div>
+            <div class="header-badge">SOURCE INSPECTOR</div>
+            <h2>Project Architecture Files</h2>
+          </div>
+          <div class="file-switcher">
+            <button class="file-tab-btn active" data-file="xml">courses.xml</button>
+            <button class="file-tab-btn" data-file="xsl">courses.xsl</button>
+            <button class="file-tab-btn" data-file="md">ASSESSMENT_SOLUTIONS.md</button>
+          </div>
+        </div>
+
+        <div class="card-body">
+          <div class="code-viewer-container">
+            <div class="code-viewer-topbar">
+              <span class="filename-badge" id="current-filename">courses.xml</span>
+              <div class="code-actions">
+                <button class="btn btn-sm btn-outline" id="btn-copy-code">📋 Copy File</button>
+                <button class="btn btn-sm btn-secondary" id="btn-download-file">⬇ Download</button>
+              </div>
+            </div>
+            <pre class="code-view"><code id="code-display" class="language-xml">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;?xml-stylesheet type="text/xsl" href="courses.xsl"?&gt;
+&lt;courses&gt;
+  &lt;course id="C101"&gt;
+    &lt;code&gt;WEB301&lt;/code&gt;
+    &lt;name&gt;Web Technology&lt;/name&gt;
+    &lt;faculty&gt;Dr. Arun&lt;/faculty&gt;
+    &lt;students&gt;58&lt;/students&gt;
+    &lt;credits&gt;4&lt;/credits&gt;
+    &lt;type&gt;Theory&lt;/type&gt;
+  &lt;/course&gt;
+  &lt;course id="C102"&gt;
+    &lt;code&gt;AI302&lt;/code&gt;
+    &lt;name&gt;Artificial Intelligence&lt;/name&gt;
+    &lt;faculty&gt;Dr. Meena&lt;/faculty&gt;
+    &lt;students&gt;72&lt;/students&gt;
+    &lt;credits&gt;4&lt;/credits&gt;
+    &lt;type&gt;Theory&lt;/type&gt;
+  &lt;/course&gt;
+  &lt;course id="C103"&gt;
+    &lt;code&gt;WEB303&lt;/code&gt;
+    &lt;name&gt;Web Technology Laboratory&lt;/name&gt;
+    &lt;faculty&gt;Dr. Ravi&lt;/faculty&gt;
+    &lt;students&gt;36&lt;/students&gt;
+    &lt;credits&gt;2&lt;/credits&gt;
+    &lt;type&gt;Practical&lt;/type&gt;
+  &lt;/course&gt;
+  &lt;course id="C104"&gt;
+    &lt;code&gt;ML304&lt;/code&gt;
+    &lt;name&gt;Machine Learning&lt;/name&gt;
+    &lt;faculty&gt;Dr. Priya&lt;/faculty&gt;
+    &lt;students&gt;64&lt;/students&gt;
+    &lt;credits&gt;4&lt;/credits&gt;
+    &lt;type&gt;Theory&lt;/type&gt;
+  &lt;/course&gt;
+  &lt;course id="C105"&gt;
+    &lt;code&gt;DB305&lt;/code&gt;
+    &lt;name&gt;Database Systems&lt;/name&gt;
+    &lt;faculty&gt;Dr. Kumar&lt;/faculty&gt;
+    &lt;students&gt;42&lt;/students&gt;
+    &lt;credits&gt;3&lt;/credits&gt;
+    &lt;type&gt;Theory&lt;/type&gt;
+  &lt;/course&gt;
+&lt;/courses&gt;
+</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Grand Classical Footer -->
+    <footer class="grand-footer">
+      <div class="footer-content">
+        <div class="footer-crest">🏛️</div>
+        <div class="footer-info">
+          <h4>Office of Academic Affairs • University Course Enrollment Intelligence</h4>
+          <p>Semester Workload Analytics, XPath Query Studio &amp; XSLT Transformation Portal</p>
+          <div class="footer-links">
+            <span>Localhost Server Active</span>
+            <span>•</span>
+            <span>W3C Compliant XML &amp; XSLT 1.0</span>
+            <span>•</span>
+            <span>Academic Session 2026</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Main JavaScript Application Logic -->
+  <script src="script.js"></script>
+</body>
+</html>
